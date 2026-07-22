@@ -4,7 +4,7 @@ import { siteConfig } from '@data/site';
 const currentPath = Astro.url.pathname;
 ---
 
-<nav class="fixed top-0 left-0 right-0 z-50 bg-white/80 dark:bg-slate-900/80 backdrop-blur-lg border-b border-gray-200 dark:border-slate-700 animate-slideInLeft shadow-sm">
+<nav class="fixed top-0 left-0 right-0 z-50 bg-white/50 dark:bg-slate-900/50 backdrop-blur-2xl border-b border-white/40 dark:border-slate-700/50 shadow-[0_4px_30px_rgba(0,0,0,0.1)] animate-slideInLeft transition-all duration-300">
   <div class="container">
     <div class="flex items-center justify-between h-16">
       <!-- Logo -->
@@ -18,8 +18,9 @@ const currentPath = Astro.url.pathname;
           <a
             href={item.href}
             class:list={[
-              'text-sm font-medium transition-all duration-300 hover:text-primary-600 relative after:absolute after:bottom-0 after:left-0 after:h-0.5 after:w-0 after:bg-primary-600 after:transition-all after:duration-300 hover:after:w-full',
-              currentPath === item.href ? 'text-primary-600 after:w-full' : 'text-gray-600 dark:text-gray-300'
+              'text-sm font-semibold transition-all duration-300 relative py-2',
+              'after:absolute after:bottom-0 after:left-0 after:h-[2px] after:w-0 after:bg-primary-500 after:transition-all after:duration-300 hover:after:w-full after:shadow-[0_0_8px_rgba(124,58,237,0.8)]',
+              currentPath === item.href ? 'text-primary-600 dark:text-primary-400 after:w-full' : 'text-slate-600 dark:text-slate-300 hover:text-primary-500 dark:hover:text-primary-400'
             ]}
           >
             {item.name}
@@ -82,16 +83,16 @@ const currentPath = Astro.url.pathname;
   </div>
 
   <!-- Mobile Menu -->
-  <div id="mobile-menu" class="hidden md:hidden border-t border-gray-200 dark:border-slate-700">
+  <div id="mobile-menu" class="hidden md:hidden border-t border-white/20 dark:border-slate-700/50 bg-white/70 dark:bg-slate-900/70 backdrop-blur-xl">
     <div class="container py-4 space-y-3">
       {siteConfig.navigation.map((item) => (
         <a
           href={item.href}
           class:list={[
-            'block px-4 py-2 rounded-lg text-sm font-medium transition-colors',
+            'block px-4 py-2 rounded-lg text-sm font-medium transition-all duration-300 backdrop-blur-sm',
             currentPath === item.href
-              ? 'bg-primary-50 text-primary-600'
-              : 'text-gray-600 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-slate-800'
+              ? 'bg-primary-500/10 text-primary-600 dark:text-primary-400 border border-primary-500/20 shadow-[inset_0_0_10px_rgba(124,58,237,0.1)]'
+              : 'text-slate-600 dark:text-slate-300 hover:bg-slate-500/10'
           ]}
         >
           {item.name}

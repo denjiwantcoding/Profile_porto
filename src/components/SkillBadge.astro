@@ -8,10 +8,10 @@ interface Props {
 const { skill, level = 'intermediate', icon } = Astro.props;
 
 const levelColors = {
-  beginner: 'bg-gray-100 text-gray-700 border-gray-300',
-  intermediate: 'bg-blue-100 text-blue-700 border-blue-300',
-  advanced: 'bg-green-100 text-green-700 border-green-300',
-  expert: 'bg-purple-100 text-purple-700 border-purple-300'
+  beginner: 'bg-slate-100/60 dark:bg-slate-800/40 text-slate-700 dark:text-slate-200 border-slate-300/50 dark:border-slate-600/50 hover:shadow-[0_0_15px_rgba(148,163,184,0.4)]',
+  intermediate: 'bg-cyan-100/60 dark:bg-cyan-900/30 text-cyan-800 dark:text-cyan-300 border-cyan-300/50 dark:border-cyan-700/50 hover:shadow-[0_0_15px_rgba(6,182,212,0.5)] hover:border-cyan-400',
+  advanced: 'bg-emerald-100/60 dark:bg-emerald-900/30 text-emerald-800 dark:text-emerald-300 border-emerald-300/50 dark:border-emerald-700/50 hover:shadow-[0_0_15px_rgba(16,185,129,0.5)] hover:border-emerald-400',
+  expert: 'bg-primary-100/60 dark:bg-primary-900/30 text-primary-800 dark:text-primary-300 border-primary-300/50 dark:border-primary-700/50 hover:shadow-[0_0_15px_rgba(124,58,237,0.5)] hover:border-primary-400'
 };
 
 const levelEmoji = {
@@ -24,7 +24,7 @@ const levelEmoji = {
 
 <div
   class:list={[
-    'px-4 py-2 rounded-lg border-2 font-medium text-sm inline-flex items-center gap-2 transition-all duration-300 hover:scale-110 hover:shadow-lg hover:-translate-y-1 cursor-pointer',
+    'px-4 py-2 rounded-xl border font-medium text-sm inline-flex items-center gap-2 transition-all duration-300 hover:scale-110 hover:-translate-y-1 cursor-pointer backdrop-blur-md relative overflow-hidden group',
     levelColors[level]
   ]}
 >
