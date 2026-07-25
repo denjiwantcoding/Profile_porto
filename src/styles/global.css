@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Fira+Code:wght@400;500;600&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Fira+Code:wght@400;500;600&display=swap');
 
 @tailwind base;
 @tailwind components;
@@ -121,7 +121,7 @@
   }
 
   .card {
-    @apply bg-white rounded-xl shadow-lg p-6 transition-all duration-300 hover:shadow-xl;
+    @apply bg-white/80 backdrop-blur-md rounded-xl shadow-[0_8px_30px_rgb(0,0,0,0.04)] border border-white/50 p-6 transition-all duration-300 hover:shadow-[0_8px_30px_rgb(0,0,0,0.08)];
   }
 
   .input {
@@ -139,9 +139,10 @@
 
 /* Dark theme overrides for existing utility-heavy markup */
 .dark .card {
-  background-color: rgb(15 23 42);
-  color: rgb(226 232 240);
-  border: 1px solid rgb(51 65 85);
+  background-color: rgba(15, 23, 42, 0.7);
+  backdrop-filter: blur(12px);
+  color: rgb(226, 232, 240);
+  border: 1px solid rgba(51, 65, 85, 0.5);
 }
 
 .dark .input {

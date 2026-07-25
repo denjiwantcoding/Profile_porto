@@ -3,78 +3,10 @@ import MainLayout from '@layouts/MainLayout.astro';
 import Hero from '@components/Hero.astro';
 import ProjectCard from '@components/ProjectCard.astro';
 import SkillBadge from '@components/SkillBadge.astro';
-import type { Project } from './api/projects';
 import { siteConfig } from '@data/site';
-
-// Import projects data directly
-const projects: Project[] = [
-  {
-    id: 1,
-    title: 'Sistem Pendukung keputusan Pemilihan Tempat PKL',
-    slug: 'sistem-pendukung-keputusan-pemilihan-tempat-pkl',
-    description: 'Full-stack .',
-    longDescription: ' Sistem Pendukung Keputusan Pemilihan Tempak PKL Menggunakan Metode AHP dan Borda',
-    image: '/images/projects/SPK PKL.png',
-    tags: ['PHP','Bootstrap','MySQL'],
-    date: '2025-01-01',
-    github: 'https://github.com/denjiwantcoding/Project_PemilihanTempatPKL_AHP_BORDA',
-    featured: true
-  },
-  {
-    id: 2,
-      title: 'Aplikasi Resep Makanan',
-      slug: 'aplikasi-resep-makanan',
-      description: 'Aplikasi mobile untuk mencari dan menyimpan resep makanan favorit dengan pilihan kategori yang beragam. ',
-      longDescription: 'Aplikasi mobile yang user frendly untuk mencari, menyimpan, dan berbagi resep makanan. Fitur pencarian berdasarkan bahan, kategori, dan nama makanan. Integrasi dengan API resep populer untuk update resep terbaru.',
-      image: '/images/projects/resepMakanan.png',
-      tags: ['Flutter', 'Dart', 'Firebase'],
-      date: '2024-12-15',
-      github: 'https://github.com/denjiwantcoding/aplikasi_resep_API',
-      featured: true
-  },
-  
-  {
-    id: 4,
-    title: 'DenjiAgent',
-    slug: 'ai-chatbot-assistant',
-    description: 'Integrasi n8n menggunakan API dari deepseek.',
-    longDescription: 'Chatbot pintar yang dapat memahami pertanyaan pelanggan dalam bahasa natural, memberikan jawaban relevan, dan melakukan escalation ke human agent jika diperlukan.',
-    image: '/images/projects/ChatBot.jpeg',
-    tags: ['n8n', 'Deepseek API', 'Docker', 'telegram Bot'],
-    date: '2024-10-10',
-    github: 'https://telegram.com/DenjiAgent',
-    featured: true
-  },
-  {
-    id: 7,
-    title: 'Blogku',
-    slug: 'website-pengelola-artikel-berita',
-    description: 'Website ini untuk Pengelola artikel multi login untuk admin dan tamu.',
-    longDescription: 'Website pengelola artikel berita dengan fitur multi login untuk admin dan tamu. Admin dapat menambah, mengedit, dan menghapus artikel, sedangkan tamu dapat membaca artikel yang tersedia.',
-    image: '/images/projects/Blogku.png',
-    tags: ['HTML', 'CSS','Bootstrap', 'PHP', 'MySQL'],
-    date: '2024-12-25',
-    github: 'https://github.com/denjiwantcoding/PengelolaArtikel',
-    featured: false
-  }
-];
+import { projects, skills } from '@data/portfolioData';
 
 const featuredProjects = projects.filter(p => p.featured);
-
-const skills = [
-  { name: 'JavaScript', level: 'intermediate' as const, icon: '⚡' },
-  { name: 'Java', level: 'expert' as const, icon: '⚡' },
-  { name: 'Python', level: 'intermediate' as const, icon: '🐍' },
-  { name: 'PHP', level: 'expert' as const, icon: '⚡' },
-  { name: 'Flutter', level: 'expert' as const, icon: '🔷' },
-  { name: 'Bootstrap', level: 'expert' as const, icon: '⚛️' },
-  { name: 'Node.js', level: 'advanced' as const, icon: '🟢' },
-  { name: 'Astro', level: 'advanced' as const, icon: '🚀' },
-  { name: 'Tailwind CSS', level: 'expert' as const, icon: '💨' },
-  { name: 'MySQL', level: 'advanced' as const, icon: '🍃' },
-  { name: 'PostgreSQL', level: 'intermediate' as const, icon: '🐘' },
-  { name: 'Docker', level: 'intermediate' as const, icon: '🐳' },
-];
 ---
 
 <MainLayout
@@ -138,19 +70,23 @@ const skills = [
         </div>
 
         <div class="grid grid-cols-1 md:grid-cols-3 gap-8 items-center">
-          <!-- Profile Image (larger version) -->
           <div class="md:col-span-1 flex justify-center">
-            <div class="relative group">
-              <div class="w-48 h-48 md:w-64 md:h-64 rounded-2xl overflow-hidden border-4 border-primary-100 shadow-2xl transform group-hover:scale-105 transition-transform duration-300">
+            <div class="relative group z-10">
+              <!-- Glassy Frame with 3D Pop Effect -->
+              <div class="w-48 h-48 md:w-64 md:h-64 rounded-3xl overflow-hidden border border-white/60 dark:border-slate-700/50 backdrop-blur-xl bg-white/40 dark:bg-slate-900/40 shadow-[0_20px_40px_-15px_rgba(124,58,237,0.3)] group-hover:shadow-[0_30px_60px_-15px_rgba(124,58,237,0.5)] transform group-hover:-translate-y-3 group-hover:scale-105 transition-all duration-500 p-2 relative z-10">
                 <img
                   src="/images/ProfileFormal.jpeg"
                   alt={siteConfig.author}
-                  class="w-full h-full object-cover"
-                  onerror="this.src='https://ui-avatars.com/api/?name={siteConfig.author}&size=400&background=0ea5e9&color=fff&bold=true'"
+                  class="w-full h-full object-cover rounded-2xl shadow-inner"
+                  onerror="this.src='https://ui-avatars.com/api/?name={siteConfig.author}&size=400&background=7c3aed&color=fff&bold=true'"
                 />
+                <!-- Glassy Reflection Animation -->
+                <div class="absolute inset-0 bg-gradient-to-tr from-transparent via-white/40 to-transparent -translate-x-full group-hover:translate-x-full transition-transform duration-1000 ease-in-out pointer-events-none"></div>
               </div>
-              <!-- Decorative elements -->
-              <div class="absolute -inset-4 bg-gradient-to-r from-primary-400 to-primary-600 rounded-2xl -z-10 opacity-20 blur-xl group-hover:opacity-30 transition-opacity"></div>
+              
+              <!-- 3D Glowing Shadows (Multiple layers for depth) -->
+              <div class="absolute -inset-2 bg-gradient-to-br from-primary-400 to-purple-600 rounded-3xl -z-10 opacity-30 blur-2xl group-hover:opacity-50 transition-all duration-500 group-hover:translate-x-2 group-hover:translate-y-2"></div>
+              <div class="absolute -inset-4 bg-gradient-to-tr from-cyan-400 to-primary-600 rounded-3xl -z-20 opacity-20 blur-3xl group-hover:opacity-40 transition-all duration-500 group-hover:-translate-x-2 group-hover:-translate-y-2"></div>
             </div>
           </div>
 

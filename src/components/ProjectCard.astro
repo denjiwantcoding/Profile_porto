@@ -13,34 +13,37 @@ interface Props {
 const { project } = Astro.props;
 ---
 
-<article class="card group hover:-translate-y-2 stagger-item">
+<article class="card group hover:-translate-y-2 stagger-item relative overflow-hidden backdrop-blur-md bg-white/70 dark:bg-slate-900/70 border border-white/60 dark:border-slate-700/50 hover:shadow-[0_20px_40px_-15px_rgba(124,58,237,0.3)] transition-all duration-500 rounded-2xl">
+  <!-- Decorative Background Gradient for Card -->
+  <div class="absolute inset-0 bg-gradient-to-br from-primary-500/5 to-purple-500/5 opacity-0 group-hover:opacity-100 transition-opacity duration-500 -z-10"></div>
+
   <!-- Project Image -->
   {project.image && (
-    <div class="relative h-48 -mx-6 -mt-6 mb-4 overflow-hidden rounded-t-xl">
+    <div class="relative h-56 -mx-6 -mt-6 mb-5 overflow-hidden rounded-t-2xl">
       <img
         src={project.image}
         alt={project.title}
-        class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-300"
+        class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 ease-out"
       />
-      <div class="absolute inset-0 bg-gradient-to-t from-black/50 to-transparent" />
+      <div class="absolute inset-0 bg-gradient-to-t from-slate-950/80 via-slate-900/20 to-transparent opacity-60 group-hover:opacity-80 transition-opacity duration-300" />
     </div>
   )}
 
   <!-- Project Content -->
-  <div class="space-y-3">
-    <h3 class="text-xl font-bold text-gray-900 group-hover:text-primary-600 transition-colors">
+  <div class="space-y-4">
+    <h3 class="text-xl font-extrabold text-slate-900 dark:text-white group-hover:text-primary-600 dark:group-hover:text-primary-400 transition-colors line-clamp-1">
       {project.title}
     </h3>
 
-    <p class="text-gray-600 text-sm line-clamp-3">
+    <p class="text-slate-600 dark:text-slate-300 text-sm line-clamp-3 leading-relaxed">
       {project.description}
     </p>
 
     <!-- Tags -->
     {project.tags && project.tags.length > 0 && (
-      <div class="flex flex-wrap gap-2">
+      <div class="flex flex-wrap gap-2 pt-1">
         {project.tags.map((tag: string) => (
-          <span class="px-3 py-1 bg-primary-50 text-primary-700 text-xs font-medium rounded-full">
+          <span class="px-3 py-1 bg-primary-50/80 dark:bg-primary-900/30 text-primary-700 dark:text-primary-300 text-xs font-semibold rounded-full border border-primary-100 dark:border-primary-800/50 shadow-sm">
             {tag}
           </span>
         ))}
@@ -48,9 +51,10 @@ const { project } = Astro.props;
     )}
 
     <!-- Date and Link -->
-    <div class="flex items-center justify-between pt-3 border-t border-gray-100">
+    <div class="flex items-center justify-between pt-4 mt-4 border-t border-slate-100 dark:border-slate-800">
       {project.date && (
-        <span class="text-xs text-gray-500">
+        <span class="text-xs font-medium text-slate-500 dark:text-slate-400 flex items-center gap-1.5">
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"></path></svg>
           {new Date(project.date).toLocaleDateString('id-ID', {
             year: 'numeric',
             month: 'short'
@@ -60,11 +64,11 @@ const { project } = Astro.props;
       
       <a
         href={`/projects/${project.slug}`}
-        class="text-primary-600 hover:text-primary-700 font-medium text-sm flex items-center gap-1 group-hover:gap-2 transition-all"
+        class="text-primary-600 dark:text-primary-400 hover:text-primary-700 dark:hover:text-primary-300 font-bold text-sm flex items-center gap-1.5 group-hover:gap-2.5 transition-all"
       >
         View Details
         <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3" />
         </svg>
       </a>
     </div>
